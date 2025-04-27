@@ -1,5 +1,6 @@
 # Python
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 *.so
@@ -8,8 +9,10 @@ venv/
 ENV/
 
 # Model files
+model.keras
 *.keras
 *.h5
+model_history.json
 
 # Data files
 *.csv
@@ -23,3 +26,6 @@ instance/
 
 # VS Code
 .vscode/
+
+# Environment
+.env
