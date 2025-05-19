@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+
+# Model files
+*.keras
+*.h5
+
+# Data files
+*.csv
+
+# Logs
+*.log
+
+# Flask
+instance/
+.webassets-cache
+
+# VS Code
+.vscode/

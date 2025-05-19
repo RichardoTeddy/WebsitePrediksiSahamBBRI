@@ -1,0 +1,115 @@
+2025-05-19 12:38:37,935 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.22.169.161:5000
+2025-05-19 12:38:37,937 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-19 12:38:37,966 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-05-19 12:38:55,555 - werkzeug - WARNING -  * Debugger is active!
+2025-05-19 12:38:55,560 - werkzeug - INFO -  * Debugger PIN: 995-417-806
+2025-05-19 12:38:55,628 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:38:55] "GET / HTTP/1.1" 200 -
+2025-05-19 12:38:57,220 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:38:57] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:38:59,962 - werkzeug - INFO -  * Detected change in 'C:\\Users\\richa\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\jinja2\\loaders.py', reloading
+2025-05-19 12:38:59,996 - werkzeug - INFO -  * Detected change in 'C:\\Users\\richa\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\flask\\ctx.py', reloading
+2025-05-19 12:39:00,190 - werkzeug - INFO -  * Detected change in 'C:\\Users\\richa\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\werkzeug\\routing\\map.py', reloading
+2025-05-19 12:39:00,215 - werkzeug - INFO -  * Detected change in 'C:\\Users\\richa\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\werkzeug\\routing\\matcher.py', reloading
+2025-05-19 12:39:00,229 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:39:00] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-05-19 12:39:02,443 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-05-19 12:39:20,688 - werkzeug - WARNING -  * Debugger is active!
+2025-05-19 12:39:20,694 - werkzeug - INFO -  * Debugger PIN: 995-417-806
+2025-05-19 12:39:20,799 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:39:20] "GET /input HTTP/1.1" 200 -
+2025-05-19 12:39:21,330 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:39:21] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:39:21,989 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:39:21] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-05-19 12:39:53,045 - __main__ - INFO - Updating stale data...
+2025-05-19 12:39:53,048 - yfinance - DEBUG - Entering history()
+2025-05-19 12:39:53,070 - yfinance - DEBUG -  Entering _fetch_ticker_tz()
+2025-05-19 12:39:53,088 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): query2.finance.yahoo.com:443
+2025-05-19 12:39:54,462 - urllib3.connectionpool - DEBUG - https://query2.finance.yahoo.com:443 "GET /v8/finance/chart/BBRI.JK?range=1d&interval=1d HTTP/1.1" 429 23
+2025-05-19 12:39:54,466 - yfinance - ERROR - Failed to get ticker 'BBRI.JK' reason: Expecting value: line 1 column 1 (char 0)
+2025-05-19 12:39:54,468 - yfinance - DEBUG -  Exiting _fetch_ticker_tz()
+2025-05-19 12:39:54,469 - yfinance - ERROR - BBRI.JK: No timezone found, symbol may be delisted
+2025-05-19 12:39:54,470 - yfinance - DEBUG - Exiting history()
+2025-05-19 12:40:00,835 - werkzeug - INFO -  * Detected change in 'C:\\Users\\richa\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\jinja2\\filters.py', reloading
+2025-05-19 12:40:00,838 - __main__ - CRITICAL - Unexpected error: 'mape' is undefined
+Traceback (most recent call last):
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\app.py", line 365, in predict
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\templates\prediksi.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\templates\base.html", line 107, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\templates\prediksi.html", line 131, in block 'content'
+    MAPE: {{ "%.2f"|format(mape) }}%
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\filters.py", line 1002, in do_format
+    return soft_str(value) % (kwargs or args)
+           ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+jinja2.exceptions.UndefinedError: 'mape' is undefined
+
+2025-05-19 12:40:00,890 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:40:00] "POST /predict HTTP/1.1" 200 -
+2025-05-19 12:40:01,284 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:40:01] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:40:02,499 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
+2025-05-19 12:40:19,378 - werkzeug - WARNING -  * Debugger is active!
+2025-05-19 12:40:19,384 - werkzeug - INFO -  * Debugger PIN: 995-417-806
+2025-05-19 12:40:19,449 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:40:19] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-05-19 12:40:37,709 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:40:37] "GET / HTTP/1.1" 200 -
+2025-05-19 12:40:38,085 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:40:38] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:40:38,932 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:40:38] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-05-19 12:43:05,383 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:43:05] "GET /input HTTP/1.1" 200 -
+2025-05-19 12:43:05,717 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:43:05] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:43:06,378 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:43:06] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-19 12:44:55,109 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:44:55] "GET / HTTP/1.1" 200 -
+2025-05-19 12:44:55,448 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:44:55] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:44:56,531 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:44:56] "GET /input HTTP/1.1" 200 -
+2025-05-19 12:44:56,836 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:44:56] "[36mGET /static/bg.jpg HTTP/1.1[0m" 304 -
+2025-05-19 12:45:14,271 - __main__ - INFO - Updating stale data...
+2025-05-19 12:45:14,274 - yfinance - DEBUG - Entering history()
+2025-05-19 12:45:14,287 - yfinance - DEBUG -  Entering _fetch_ticker_tz()
+2025-05-19 12:45:14,304 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): query2.finance.yahoo.com:443
+2025-05-19 12:45:16,519 - urllib3.connectionpool - DEBUG - https://query2.finance.yahoo.com:443 "GET /v8/finance/chart/BBRI.JK?range=1d&interval=1d HTTP/1.1" 429 23
+2025-05-19 12:45:16,524 - yfinance - ERROR - Failed to get ticker 'BBRI.JK' reason: Expecting value: line 1 column 1 (char 0)
+2025-05-19 12:45:16,525 - yfinance - DEBUG -  Exiting _fetch_ticker_tz()
+2025-05-19 12:45:16,529 - yfinance - ERROR - BBRI.JK: No timezone found, symbol may be delisted
+2025-05-19 12:45:16,531 - yfinance - DEBUG - Exiting history()
+2025-05-19 12:45:23,420 - __main__ - CRITICAL - Unexpected error: 'mape' is undefined
+Traceback (most recent call last):
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\app.py", line 365, in predict
+    return render_template(
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\templates\prediksi.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\templates\base.html", line 106, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\SANATA DHARMA\SEMESTER 8\Coding\BBRI\templates\prediksi.html", line 131, in block 'content'
+    MAPE: {{ "%.2f"|format(mape) }}%
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python311\Lib\site-packages\jinja2\filters.py", line 1002, in do_format
+    return soft_str(value) % (kwargs or args)
+           ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+jinja2.exceptions.UndefinedError: 'mape' is undefined
+
+2025-05-19 12:45:23,424 - werkzeug - INFO - 127.0.0.1 - - [19/May/2025 12:45:23] "POST /predict HTTP/1.1" 200 -
+2025-05-19 12:46:21,402 - werkzeug - INFO -  * Detected change in 'd:\\SANATA DHARMA\\SEMESTER 8\\Coding\\BBRI\\app.py', reloading
+2025-05-19 12:46:24,367 - werkzeug - INFO -  * Restarting with watchdog (windowsapi)
