@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from flask_frozen import Freezer
 from app import app
 
@@ -13,3 +14,12 @@ def predict():
 
 if __name__ == '__main__':
     freezer.freeze()
+=======
+from flask_frozen import Freezer
+from app import app
+
+freezer = Freezer(app)
+
+if __name__ == '__main__':
+    freezer.freeze()
+>>>>>>> 056c88e (Initial commit)

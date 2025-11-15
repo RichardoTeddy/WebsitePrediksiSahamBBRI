@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Particles container dengan z-index yang tepat -->
+<div id="particles-js" class="fixed inset-0 w-full h-full pointer-events-none" style="z-index: 1;"></div>
+
+<!-- Main content -->
+<div class="fixed inset-0 w-full h-full bg-cover bg-center" style="background-image: url('{{ url_for('static', filename='bg.jpg') }}'); z-index: 0;">
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-br from-black/70 via-indigo-900/30 to-black/60 backdrop-blur-sm"></div>
+    
+    <div class="relative h-screen flex flex-col items-center justify-center p-6" style="z-index: 2;">
+        <div class="w-full max-w-6xl px-4">
+            <!-- Logo section -->
+            <div class="text-center mb-12">
+                <div class="inline-block mb-8 animate-float">
+                    <div class="relative group cursor-pointer">
+                        <!-- Main Logo -->
+                        <div class="relative z-20 transform transition-all duration-500 group-hover:scale-110">
+                            <img src="{{ url_for('static', filename='logobbri.png') }}" 
+                                 alt="BBRI Logo" 
+                                 class="w-36 h-36 object-contain drop-shadow-2xl"
+                            >
+                        </div>
+                        
+                        <!-- Glow Effect -->
+                        <div class="absolute inset-0 -z-10 opacity-80 group-hover:opacity-100 transition-opacity duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/60 to-indigo-600/60 rounded-full blur-2xl scale-90 group-hover:scale-110 group-hover:blur-3xl transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Headline -->
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight tracking-tighter animate-fade-in">
+                    PREDIKSI HARGA PENUTUPAN<br/>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-500">
+                        SAHAM BBRI
+                    </span>
+                </h1>
+                
+                <!-- Description -->
+                <p class="text-xl md:text-2xl text-white/85 mb-12 max-w-3xl mx-auto leading-relaxed font-light animate-fade-in delay-100">
+                    Menggunakan pendekatan <span class="font-medium text-blue-500">Deep Learning</span> dengan metode
+                    <span class="font-medium text-cyan-500">Long Short-Term Memory (LSTM)</span> untuk memprediksi
+                    pergerakan harga saham dengan akurasi tinggi.
+                </p>
+
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center gap-6 animate-fade-in delay-200">
+                    <a href="{{ url_for('input') }}" 
+                       class="group relative inline-flex items-center justify-center px-10 py-5 font-medium text-white rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 transform hover:-translate-y-1">
+                        <span class="relative z-10">Mulai Prediksi</span>
+                        <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    
+                    <a href="{{ url_for('lstm') }}"
+                       class="group relative inline-flex items-center justify-center px-10 py-5 font-medium text-gray-900 rounded-xl bg-white/90 hover:bg-white transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-indigo-500/10 transform hover:-translate-y-1">
+                        <span class="relative z-10">Pelajari LSTM</span>
+                        <i class="fas fa-graduation-cap ml-3 group-hover:scale-110 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-8 text-center animate-fade-in delay-500">
+            <p class="text-sm font-medium mb-3 text-white/80 tracking-wide">
+                Created by Richardo Teddy Ardhana 215314015
+            </p>
+            <div class="flex items-center justify-center space-x-5 text-sm font-light tracking-wider">
+                <span class="flex items-center text-white/70 hover:text-blue-300 transition-colors">
+                    <i class="fas fa-code mr-2 text-blue-300"></i> Deep Learning
+                </span>
+                <span class="w-1 h-1 bg-white/50 rounded-full"></span>
+                <span class="flex items-center text-white/70 hover:text-cyan-300 transition-colors">
+                    <i class="fas fa-brain mr-2 text-cyan-300"></i> Neural Networks
+                </span>
+                <span class="w-1 h-1 bg-white/50 rounded-full"></span>
+                <span class="flex items-center text-white/70 hover:text-indigo-300 transition-colors">
+                    <i class="fas fa-chart-line mr-2 text-indigo-300"></i> Time Series
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Keyframe animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    /* Animation classes */
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    .delay-100 {
+        animation-delay: 100ms;
+    }
+    
+    .delay-200 {
+        animation-delay: 200ms;
+    }
+    
+    .delay-500 {
+        animation-delay: 500ms;
+    }
+</style>
+
+<!-- Particles.js configuration - Menggunakan setting awal yang terlihat -->
+<script src="{{ url_for('static', filename='js/particles.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff" // Warna putih untuk kontras tinggi
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    }
+                },
+                "opacity": {
+                    "value": 0.7, // Meningkatkan opacity agar lebih terlihat
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    });
+</script>
+{% endblock %}

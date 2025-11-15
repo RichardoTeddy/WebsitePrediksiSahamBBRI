@@ -1,0 +1,690 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Main container with dark mode -->
+<div class="relative min-h-screen bg-cover bg-center bg-fixed dark:bg-gray-900" style="background-image: url('{{ url_for('static', filename='bg.jpg') }}')">
+    <!-- Darker overlay for dark mode -->
+    <div class="fixed inset-0 w-full h-full bg-gradient-to-br from-black/20 via-blue-900/10 to-black/20 dark:from-black/60 dark:via-blue-900/30 dark:to-black/60 animate-gradient"></div>
+
+    <!-- Main content -->
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <!-- Main card with enhanced dark mode -->
+        <div class="max-w-5xl mx-auto bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden border border-white/20 dark:border-gray-700/50 transition-all duration-500 hover:shadow-3xl hover:-translate-y-1 transform-gpu">
+            
+            <!-- Add this section for dark mode toggle -->
+            <div class="absolute top-4 right-4">
+                <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Update the styles for dark mode -->
+            <style>
+                /* Dark mode specific styles */
+                .dark body {
+                    background-color: #111827;
+                    color: #f3f4f6;
+                }
+
+                .dark .bg-white {
+                    background-color: #1f2937;
+                }
+
+                .dark .border-gray-200 {
+                    border-color: #374151;
+                }
+
+                .dark .text-gray-700 {
+                    color: #d1d5db;
+                }
+
+                /* Animation for dark mode transition */
+                * {
+                    transition-property: background-color, border-color, color, fill, stroke;
+                    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                    transition-duration: 150ms;
+                }
+
+                /* Particle animations for dark mode */
+                .dark .particle {
+                    background-color: rgba(59, 130, 246, 0.15);
+                }
+            </style>
+
+            <!-- Add dark mode toggle script -->
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Dark mode toggle functionality
+                    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+                    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+                    const themeToggleBtn = document.getElementById('theme-toggle');
+
+                    // Change the icons inside the button based on previous settings
+                    if (localStorage.getItem('color-theme') === 'dark' || 
+                        (!('color-theme' in localStorage) && 
+                         window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                        themeToggleLightIcon.classList.remove('hidden');
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        themeToggleDarkIcon.classList.remove('hidden');
+                        document.documentElement.classList.remove('dark');
+                    }
+
+                    themeToggleBtn.addEventListener('click', function() {
+                        // Toggle icons
+                        themeToggleDarkIcon.classList.toggle('hidden');
+                        themeToggleLightIcon.classList.toggle('hidden');
+
+                        // If is set in localStorage
+                        if (localStorage.getItem('color-theme')) {
+                            if (localStorage.getItem('color-theme') === 'light') {
+                                document.documentElement.classList.add('dark');
+                                localStorage.setItem('color-theme', 'dark');
+                            } else {
+                                document.documentElement.classList.remove('dark');
+                                localStorage.setItem('color-theme', 'light');
+                            }
+                        } else {
+                            if (document.documentElement.classList.contains('dark')) {
+                                document.documentElement.classList.remove('dark');
+                                localStorage.setItem('color-theme', 'light');
+                            } else {
+                                document.documentElement.classList.add('dark');
+                                localStorage.setItem('color-theme', 'dark');
+                            }
+                        }
+                    });
+                });
+            </script>
+            
+            <!-- Rest of your content with dark mode classes -->
+            <div class="relative min-h-screen bg-cover bg-center bg-fixed" style="background-image: url('{{ url_for('static', filename='bg.jpg') }}')">
+    <div class="particles-container fixed inset-0 w-full h-full overflow-hidden z-0">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="fixed inset-0 w-full h-full bg-gradient-to-br from-black/10 via-blue-900/5 to-black/10 dark:from-black/30 dark:via-blue-900/15 dark:to-black/30 animate-gradient"></div>
+    
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <div class="max-w-5xl mx-auto bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden border border-white/20 dark:border-gray-700/30 transition-all duration-500 hover:shadow-3xl hover:-translate-y-1 transform-gpu">
+            <div class="bg-cover bg-center p-8 text-center relative h-64 overflow-hidden group" style="background-image: url('{{ url_for('static', filename='predict.jpg') }}');">
+                <div class="absolute inset-0 bg-blue-600/80 dark:bg-blue-800/80 transition-all duration-1000 group-hover:bg-blue-700/70 dark:group-hover:bg-blue-900/80"></div>
+                <div class="parallax-bg absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" style="background-image: url('{{ url_for('static', filename='predict.jpg') }}');"></div>
+                <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <div class="w-20 h-20 bg-white/20 rounded-full p-3 mb-4 backdrop-blur-sm inline-flex items-center justify-center transition-all duration-500 hover:rotate-12 hover:scale-110 hover:bg-white/30">
+                        <img src="{{ url_for('static', filename='predicticon.png') }}" alt="Prediction Icon" class="w-full h-full object-contain">
+                    </div>
+                    <h1 class="text-3xl font-bold text-white drop-shadow-lg animate-fade-in-up">Hasil Prediksi Saham BBRI</h1>
+                    <p class="text-blue-100 mt-2 animate-fade-in-up delay-100">Detail prediksi saham BBRI untuk {{ days }} hari kedepan</p>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="mb-6 bg-yellow-50/70 dark:bg-yellow-900/20 rounded-xl p-4 backdrop-blur-sm border border-yellow-100 dark:border-yellow-900/30">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-yellow-800 dark:text-yellow-300">Informasi Data Historis</h3>
+                            <p class="mt-1 text-sm text-yellow-700 dark:text-yellow-400">
+                                Data historis terakhir yang digunakan: {{ last_date }}
+                            </p>
+                            <p class="mt-1 text-xs text-yellow-600 dark:text-yellow-500">
+                                *Data mungkin tidak realtime karena keterbatasan API gratis. Waktu prediksi: {{ current_date }} {{ current_time }}.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white flex items-center">
+                            <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            Prediksi Harga Saham {{ days }} Hari Kedepan
+                        </h2>
+                        <span class="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full animate-pulse">Live Prediction • {{ current_date }}</span>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700/30 rounded-xl p-6 backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                        {% if plots and plots.prediction %}
+                        <div class="relative group">
+                            <img src="{{ plots.prediction }}" 
+                                 alt="Future Prediction Plot" 
+                                 class="w-full h-auto rounded-lg shadow-lg transition-transform duration-500 group-hover:scale-[1.02]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <button onclick="downloadPlot('prediction')" 
+                                        class="text-white text-sm bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-full transition-colors duration-300 flex items-center ml-auto">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                    </svg>
+                                    Unduh Grafik
+                                </button>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center text-gray-500 dark:text-gray-400 py-8 bg-gray-100/50 dark:bg-gray-800/20 rounded-lg">
+                            <svg class="w-12 h-12 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p class="mt-2">Grafik prediksi tidak tersedia atau gagal dimuat.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="bg-white/10 dark:bg-gray-700/30 rounded-xl p-6 mb-6 backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white flex items-center">
+                            <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            Rekomendasi AI Trading
+                        </h3>
+                        {% if recommendation and recommendation.category %}
+                        <span class="text-xs px-2 py-1 rounded-full {{ 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' if recommendation.category == 'BELI' 
+                                                                      else 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' if recommendation.category == 'JUAL'
+                                                                      else 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' }}">
+                            {{ recommendation.category }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    {% if recommendation %}
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white/5 dark:bg-gray-700/20 p-4 rounded-lg border {{ 'border-green-200 dark:border-green-900/50' if recommendation.confidence == 'TINGGI'
+                                                                                         else 'border-yellow-200 dark:border-yellow-900/50' if recommendation.confidence == 'SEDANG'
+                                                                                         else 'border-red-200 dark:border-red-900/50' }}">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Tingkat Kepercayaan</span>
+                                <span class="text-xs px-2 py-1 rounded-full {{ 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' if recommendation.confidence == 'TINGGI'
+                                                                              else 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' if recommendation.confidence == 'SEDANG'
+                                                                              else 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' }}">
+                                    {{ recommendation.confidence }}
+                                </span>
+                            </div>
+                            <div class="mt-2 text-2xl font-bold {{ 'text-green-500' if recommendation.confidence == 'TINGGI'
+                                                                 else 'text-yellow-500' if recommendation.confidence == 'SEDANG'
+                                                                 else 'text-red-500' }}">
+                                {% if recommendation.confidence == 'TINGGI' %}
+                                    85-100%
+                                {% elif recommendation.confidence == 'SEDANG' %}
+                                    60-85%
+                                {% else %}
+                                    &lt;60% {% endif %}
+                            </div>
+                            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                                <div class="{{ 'bg-green-500' if recommendation.confidence == 'TINGGI'
+                                            else 'bg-yellow-500' if recommendation.confidence == 'SEDANG'
+                                            else 'bg-red-500' }} h-1.5 rounded-full" 
+                                     style="width: {% if recommendation.confidence == 'TINGGI' %}90%{% elif recommendation.confidence == 'SEDANG' %}75%{% else %}50%{% endif %}">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/5 dark:bg-gray-700/20 p-4 rounded-lg border {{ 'border-red-200 dark:border-red-900/50' if recommendation.risk == 'TINGGI'
+                                                                                         else 'border-yellow-200 dark:border-yellow-900/50' if recommendation.risk == 'SEDANG'
+                                                                                         else 'border-green-200 dark:border-green-900/50' }}">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Level Risiko</span>
+                                <span class="text-xs px-2 py-1 rounded-full {{ 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' if recommendation.risk == 'TINGGI'
+                                                                              else 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' if recommendation.risk == 'SEDANG'
+                                                                              else 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' }}">
+                                    {{ recommendation.risk }}
+                                </span>
+                            </div>
+                            <div class="mt-2 text-2xl font-bold {{ 'text-red-500' if recommendation.risk == 'TINGGI'
+                                                                 else 'text-yellow-500' if recommendation.risk == 'SEDANG'
+                                                                 else 'text-green-500' }}">
+                                {% if recommendation.risk == 'TINGGI' %}
+                                    Tinggi
+                                {% elif recommendation.risk == 'SEDANG' %}
+                                    Sedang
+                                {% else %}
+                                    Rendah
+                                {% endif %}
+                            </div>
+                            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                                <div class="{{ 'bg-red-500' if recommendation.risk == 'TINGGI'
+                                            else 'bg-yellow-500' if recommendation.risk == 'SEDANG'
+                                            else 'bg-green-500' }} h-1.5 rounded-full" 
+                                     style="width: {% if recommendation.risk == 'TINGGI' %}85%{% elif recommendation.risk == 'SEDANG' %}60%{% else %}30%{% endif %}">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/5 dark:bg-gray-700/20 p-4 rounded-lg border border-blue-200 dark:border-blue-900/50">
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Perubahan Harga (Prediksi)</div>
+                            <div class="mt-2 text-2xl font-bold {{ 'text-green-500' if recommendation.price_change_pct > 0
+                                                                 else 'text-red-500' if recommendation.price_change_pct < 0
+                                                                 else 'text-yellow-500' }}">
+                                {{ "%+.2f"|format(recommendation.price_change_pct) }}%
+                            </div>
+                            <div class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                {% if recommendation.price_change_pct > 0 %}
+                                    Potensi kenaikan
+                                {% elif recommendation.price_change_pct < 0 %}
+                                    Potensi penurunan
+                                {% else %}
+                                    Harga cenderung stabil
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white/5 dark:bg-gray-700/20 p-4 rounded-lg">
+                            <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-2 flex items-center">
+                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Analisis Kategori: {{ recommendation.category }}
+                            </h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">
+                                {{ recommendation.reason | safe }}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white/5 dark:bg-gray-700/20 p-4 rounded-lg">
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-2 flex items-center">
+                                    <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                    Metrik Kinerja
+                                </h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                                    <div class="flex justify-between">
+                                        <span>MAPE (Mean Absolute Percentage Error):</span>
+                                        <span class="font-medium">{{ "%.2f"|format(recommendation.mape) }}%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Akurasi Model (100 - MAPE):</span>
+                                        <span class="font-medium">{{ "%.2f"|format(recommendation.accuracy) }}%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Momentum Historis (5 hari terakhir):</span>
+                                        <span class="font-medium {{ 'text-green-500' if recommendation.momentum > 0 else 'text-red-500' if recommendation.momentum < 0 else 'text-yellow-500' }}">
+                                            {{ "%+.2f"|format(recommendation.momentum) }}%
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Volatilitas Prediksi ({{days}} hari):</span>
+                                        <span class="font-medium">{{ "%.2f"|format(recommendation.volatility) }}%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/5 dark:bg-gray-700/20 p-4 rounded-lg">
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-2 flex items-center">
+                                    <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                    </svg>
+                                    Detail Model & Parameter
+                                </h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                                    <div class="flex justify-between">
+                                        <span>Proporsi Data Training (untuk MAPE):</span>
+                                        <span class="font-medium">{{ recommendation.train_split_display | default('N/A') }}%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Layer LSTM:</span>
+                                        <span class="font-medium">{{ recommendation.lstm_layers | default('N/A') }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Epochs (Pelatihan):</span>
+                                        <span class="font-medium">{{ recommendation.epochs | default('N/A') }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Batch Size (Pelatihan):</span>
+                                        <span class="font-medium">{{ recommendation.batch_size | default('N/A') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-center text-gray-600 dark:text-gray-400">Rekomendasi tidak tersedia.</p>
+                    {% endif %}
+                </div>
+
+                <div class="mb-10">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-white flex items-center">
+                            <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2h-5.586a1 1 0 01-.707-.293l-5.414-5.414a1 1 0 01-.293-.707V19a2 2 0 012 2z"></path>
+                            </svg>
+                            Detail Prediksi Harga Saham Harian
+                        </h2>
+                        <div class="flex space-x-2">
+                            <button onclick="exportData('xlsx')" 
+                                    class="text-xs px-3 py-1 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors duration-200 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5l7 7v8.5a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Excel
+                            </button>
+                            <button onclick="exportData('pdf')" 
+                                    class="text-xs px-3 py-1 bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors duration-200 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                                PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700/30 rounded-xl p-6 backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                        <div class="overflow-x-auto">
+                            <table class="w-full min-w-max">
+                                <thead>
+                                    <tr class="text-left text-sm font-medium text-gray-500 dark:text-gray-400 uppercase border-b border-gray-200 dark:border-gray-700">
+                                        <th class="p-3 pl-6">Tanggal</th>
+                                        <th class="p-3 text-right">Harga Prediksi (IDR)</th>
+                                        <th class="p-3 text-right">Perubahan Harian (%)</th>
+                                        <th class="p-3 pr-6 text-right">Volatilitas Harian Prediksi (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    {% if prediction_data %}
+                                        {% for pred in prediction_data %}
+                                        <tr class="text-gray-700 dark:text-gray-300 hover:bg-gray-50/50 dark:hover:bg-gray-700/50 transition-colors">
+                                            <td class="p-3 pl-6">{{ pred.date }}</td>
+                                            <td class="p-3 text-right font-medium">{{ "{:,.2f}".format(pred.price) }}</td>
+                                            <td class="p-3 text-right {{ 'text-green-600 dark:text-green-400' if pred.change > 0 
+                                                                   else 'text-red-600 dark:text-red-400' if pred.change < 0 
+                                                                   else 'text-gray-600 dark:text-gray-400' }}">
+                                                {{ "%+.2f"|format(pred.change) if pred.change is not none else "0.00" }}%
+                                            </td>
+                                            <td class="p-3 pr-6 text-right">{{ "%.2f"|format(pred.volatility) if pred.volatility is not none else "0.00"}}%</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="4" class="p-4 text-center text-gray-500 dark:text-gray-400">Data prediksi tidak tersedia.</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                {% if recommendation %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <div class="bg-blue-50/70 dark:bg-blue-900/20 rounded-xl p-6 text-center backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-blue-100 dark:border-blue-900/30">
+                        <div class="w-16 h-16 bg-blue-100/70 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">{{ "%.2f"|format(recommendation.mape) }}%</div>
+                        <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mean Absolute Percentage Error (MAPE)</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">Mengukur rata-rata persentase kesalahan absolut dari prediksi. Semakin rendah semakin baik.</div>
+                        <div class="mt-4 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                            <div class="bg-blue-500 h-1.5 rounded-full" style="width: {{ (100 - recommendation.mape if recommendation.mape <= 100 else 0)|int }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50/70 dark:bg-green-900/20 rounded-xl p-6 text-center backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-green-100 dark:border-green-900/30">
+                        <div class="w-16 h-16 bg-green-100/70 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">{{ "%.2f"|format(recommendation.accuracy) }}%</div>
+                        <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Akurasi Model</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">Persentase seberapa dekat prediksi model dengan nilai aktual. Semakin tinggi semakin baik.</div>
+                        <div class="mt-4 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                            <div class="bg-green-500 h-1.5 rounded-full" style="width: {{ recommendation.accuracy|int }}%"></div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                    <a href="{{ url_for('input') }}" 
+                       class="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-lg 
+                              hover:from-blue-700 hover:to-blue-600 
+                              active:from-blue-800 active:to-blue-700
+                              transition-all duration-300 
+                              flex items-center justify-center space-x-2
+                              shadow-lg hover:shadow-xl
+                              transform hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        <span>Prediksi Baru</span>
+                    </a>
+                    <a href="{{ url_for('index') }}" 
+                       class="px-6 py-3 bg-gradient-to-r from-gray-600 to-gray-500 text-white rounded-lg 
+                              hover:from-gray-700 hover:to-gray-600 
+                              active:from-gray-800 active:to-gray-700
+                              transition-all duration-300 
+                              flex items-center justify-center space-x-2
+                              shadow-lg hover:shadow-xl
+                              transform hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <span>Kembali ke Beranda</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Gradient animation */
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .animate-gradient {
+        background-size: 200% 200%; /* Needed for gradient movement */
+        animation: gradient 15s ease infinite;
+    }
+
+    /* Particles animation */
+    .particles-container { pointer-events: none; }
+    .particle {
+        position: absolute;
+        background-color: rgba(59, 130, 246, 0.1); /* Softer blue */
+        border-radius: 50%;
+        animation: float 25s infinite linear; /* Slower and smoother */
+        opacity: 0; /* Start invisible */
+    }
+    .particle:nth-child(1) { width: 7px; height: 7px; left: 10%; animation-duration: 13s; animation-delay: -1s; }
+    .particle:nth-child(2) { width: 12px; height: 12px; left: 20%; animation-duration: 17s; animation-delay: -3s; }
+    .particle:nth-child(3) { width: 5px; height: 5px; left: 30%; animation-duration: 20s; animation-delay: -5s; }
+    .particle:nth-child(4) { width: 10px; height: 10px; left: 40%; animation-duration: 15s; animation-delay: -2s; }
+    .particle:nth-child(5) { width: 8px; height: 8px; left: 50%; animation-duration: 18s; animation-delay: -4s; }
+    .particle:nth-child(6) { width: 13px; height: 13px; left: 60%; animation-duration: 12s; animation-delay: -6s; }
+    .particle:nth-child(7) { width: 6px; height: 6px; left: 70%; animation-duration: 16s; animation-delay: -1.5s; }
+    .particle:nth-child(8) { width: 11px; height: 11px; left: 80%; animation-duration: 19s; animation-delay: -3.5s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 22s; animation-delay: -5.5s; }
+    .particle:nth-child(10) { width: 9px; height: 9px; left: 95%; animation-duration: 14s; animation-delay: -2.5s; }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0; } /* Start off-screen bottom, small */
+        10% { opacity: 0.7; } /* Fade in */
+        90% { opacity: 0.7; } /* Fade out */
+        100% { transform: translateY(-100px) translateX(20px) scale(1.2); opacity: 0; } /* End off-screen top, larger, slight horizontal drift */
+    }
+
+    /* Fade-in animations for text elements */
+    @keyframes fade-in-up {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+    .delay-100 { animation-delay: 0.1s; }
+
+    /* Add a simple pulse to the live prediction span */
+    @keyframes pulse-live {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .7; }
+    }
+    .animate-pulse { animation: pulse-live 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Parallax effect for header background (optional, can be intensive)
+    const parallaxBg = document.querySelector('.parallax-bg');
+    const mainCard = document.querySelector('.max-w-5xl.mx-auto'); // The main card for scroll reference
+
+    if (parallaxBg && mainCard) {
+        // Listen to scroll on window, but calculate based on card's visibility/position
+        window.addEventListener('scroll', () => {
+            const cardRect = mainCard.getBoundingClientRect();
+            // Start effect when card top is near viewport top, end when card bottom is near viewport top
+            // This makes the parallax effect more localized to when the header is visible
+            if (cardRect.top < window.innerHeight && cardRect.bottom > 0) {
+                 // scrollPosition relative to the card's entry into viewport
+                const scrollPosition = window.innerHeight - cardRect.top;
+                parallaxBg.style.transform = `translateY(${scrollPosition * 0.15}px) scale(1.05)`; // Slower scroll, keep scale
+            }
+        });
+    }
+    
+    // Add animation to table rows
+    const tableRows = document.querySelectorAll('tbody tr');
+    tableRows.forEach((row, index) => {
+        row.style.opacity = '0';
+        row.style.transform = 'translateY(10px)';
+        // Staggered animation for rows
+        row.style.transition = `all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) ${index * 0.07 + 0.2}s`; // Smoother ease, slightly longer delay
+        
+        // Trigger animation after a slight delay to ensure page is rendered
+        setTimeout(() => {
+            row.style.opacity = '1';
+            row.style.transform = 'translateY(0)';
+        }, 50); // Small delay before starting row animations
+    });
+
+    // Initialize loading indicators for buttons
+    const buttonsWithLoading = document.querySelectorAll('button[onclick^="downloadPlot"], button[onclick^="exportData"], .flex.justify-center a');
+    buttonsWithLoading.forEach(button => {
+        button.dataset.originalContent = button.innerHTML; // Store original content
+        
+        // For <a> tags, we might want a different approach or ensure they are styled like buttons
+        if (button.tagName === 'A') {
+            button.addEventListener('click', function(event) {
+                // Basic loading for links, might not be ideal if navigation is quick
+                this.innerHTML = `
+                    <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Memuat...
+                `;
+                // No timeout to reset, as it navigates away
+            });
+        }
+    });
+});
+
+function showLoading(button) {
+    button.disabled = true;
+    button.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Memproses...</span>
+    `;
+}
+
+function hideLoading(button) {
+    button.disabled = false;
+    button.innerHTML = button.dataset.originalContent;
+}
+
+function downloadPlot(plotType) {
+    const button = event.target.closest('button');
+    const originalButtonContent = button.dataset.originalContent || button.innerHTML; // Fallback
+    button.dataset.originalContent = originalButtonContent; // Ensure it's set
+    showLoading(button);
+    
+    fetch(`/download-plot/${plotType}`)
+        .then(response => {
+            if (!response.ok) {
+                return response.text().then(text => { throw new Error(text || `Gagal mengunduh: ${response.status}`) });
+            }
+            return response.blob();
+        })
+        .then(blob => {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = `BBRI_${plotType}_plot_${new Date().toISOString().split('T')[0]}.png`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            hideLoading(button);
+        })
+        .catch(error => {
+            console.error('Error downloading plot:', error);
+            alert(`Terjadi kesalahan saat mengunduh grafik: ${error.message}`);
+            hideLoading(button);
+        });
+}
+
+function exportData(format) {
+    const button = event.target.closest('button');
+    const originalButtonContent = button.dataset.originalContent || button.innerHTML; // Fallback
+    button.dataset.originalContent = originalButtonContent; // Ensure it's set
+    showLoading(button);
+
+    fetch(`/export-predictions/${format}`)
+        .then(response => {
+            if (!response.ok) {
+                 return response.text().then(text => { throw new Error(text || `Gagal mengekspor: ${response.status}`) });
+            }
+            return response.blob();
+        })
+        .then(blob => {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            const dateStr = new Date().toISOString().split('T')[0].replace(/-/g, '');
+            a.href = url;
+            a.download = `BBRI_predictions_${dateStr}.${format}`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            hideLoading(button);
+        })
+        .catch(error => {
+            console.error('Error exporting data:', error);
+            alert(`Gagal mengekspor data: ${error.message}.`);
+            hideLoading(button);
+        });
+}
+
+</script>
+
+{% endblock %}

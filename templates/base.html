@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Add this configuration for Tailwind
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        /* Add transition for smooth dark mode switching */
+        .dark {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script>
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        if (localStorage.getItem('color-theme') === 'dark' || 
+            (!('color-theme' in localStorage) && 
+             window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="transition-colors duration-200">
+    <nav class="fixed top-0 left-0 right-0 p-3 z-50 bg-transparent">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- Logo section -->
+            <a href="{{ url_for('index') }}" class="flex items-center">
+                <span class="text-gray-800 dark:text-white font-bold text-xl">BBRIStock<span class="text-blue-400">Predictor</span></span>
+            </a>
+            
+            <!-- Navigation links -->
+            <div class="flex items-center space-x-6">
+                <a href="{{ url_for('index') }}" class="text-gray-800 dark:text-white hover:text-blue-400 transition-colors">BERANDA</a>
+                <a href="{{ url_for('bbri') }}" class="text-gray-800 dark:text-white hover:text-blue-400 transition-colors">BBRI</a>
+                <a href="{{ url_for('lstm') }}" class="text-gray-800 dark:text-white hover:text-blue-400 transition-colors">LSTM</a>
+                <a href="{{ url_for('input') }}" class="text-gray-800 dark:text-white hover:text-blue-400 transition-colors">INPUT</a>
+                <a href="{{ url_for('hasil') }}" class="text-gray-800 dark:text-white hover:text-blue-400 transition-colors">HASIL</a>
+            </div>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+
+    <script>
+        // Function to toggle dark mode
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            
+            // Save preference to localStorage
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</body>
+</html>

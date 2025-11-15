@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="relative min-h-screen bg-cover bg-center bg-fixed" style="background-image: url('{{ url_for('static', filename='bg.jpg') }}')">
+    <!-- Animated floating particles background -->
+    <div class="particles-container fixed inset-0 w-full h-full overflow-hidden z-0">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Full page overlay with gradient animation -->
+    <div class="fixed inset-0 w-full h-full bg-gradient-to-br from-black/30 via-blue-900/15 to-black/30 animate-gradient"></div>
+    
+    <!-- Main content container -->
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <!-- Floating Card with Glass Morphism and Hover Effect -->
+        <div class="max-w-5xl mx-auto bg-gray-800/90 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-700/50 transition-all duration-500 hover:shadow-3xl hover:-translate-y-1 transform-gpu">
+            <!-- Header with Parallax Background Image -->
+            <div class="bg-cover bg-center p-8 text-center relative h-64 overflow-hidden group" style="background-image: url('{{ url_for('static', filename='bginput.jpg') }}');">
+                <div class="absolute inset-0 bg-blue-800/80 transition-all duration-1000 group-hover:bg-blue-900/80"></div>
+                <div class="parallax-bg absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" style="background-image: url('{{ url_for('static', filename='bginput.jpg') }}');"></div>
+                <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <div class="w-20 h-20 bg-white/20 rounded-full p-3 mb-4 backdrop-blur-sm inline-flex items-center justify-center transition-all duration-500 hover:rotate-12 hover:scale-110 hover:bg-white/30">
+                        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo BBRI" class="w-full h-full object-contain">
+                    </div>
+                    <h1 class="text-3xl font-bold text-white drop-shadow-lg animate-fade-in-up">BBRI Stock Prediction</h1>
+                    <p class="text-blue-200 mt-2 animate-fade-in-up delay-100">Masukkan parameter untuk memulai prediksi</p>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="p-8">
+                <form id="prediction-form" method="POST" action="{{ url_for('prediksi') }}" class="space-y-6">
+                    <!-- Date Range Section -->
+                    <div class="bg-gray-700/50 rounded-xl p-6 backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                        <h2 class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <svg class="w-5 h-5 text-blue-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            Rentang Waktu
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">
+                                    Tanggal Awal
+                                </label>
+                                <div class="relative">
+                                    <input type="date" 
+                                           name="start-date" 
+                                           required
+                                           class="w-full bg-gray-700/70 text-white rounded-lg px-4 py-3 
+                                                  focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                                  border border-gray-600
+                                                  transition-all duration-300
+                                                  hover:border-blue-500">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">
+                                    Tanggal Akhir
+                                </label>
+                                <div class="relative">
+                                    <input type="date" 
+                                           name="end-date" 
+                                           required
+                                           class="w-full bg-gray-700/70 text-white rounded-lg px-4 py-3 
+                                                  focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                                                  border border-gray-600
+                                                  transition-all duration-300
+                                                  hover:border-blue-500">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Configuration Section -->
+                    <div class="bg-gray-700/50 rounded-xl p-6 backdrop-blur-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                        <h2 class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <svg class="w-5 h-5 text-blue-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Konfigurasi Prediksi
+                        </h2>
+                        
+                        <!-- Prediction Days -->
+                        <div class="mb-6 flex flex-col items-center">
+                            <label for="days-predict" class="block text-gray-300 text-sm font-medium mb-3 text-center">
+                                Jumlah Hari Prediksi
+                                <span class="text-xs text-gray-400 block">(minimal 1, maksimal 30 hari)</span>
+                            </label>
+                            <div class="flex flex-col items-center w-full max-w-xs">
+                                <input 
+                                    type="range"
+                                    id="days-predict"
+                                    name="days-predict"
+                                    min="1"
+                                    max="30"
+                                    value="1"
+                                    class="w-full accent-blue-500"
+                                    oninput="document.getElementById('days-predict-value').textContent = this.value"
+                                    required
+                                >
+                                <div class="flex items-center mt-2 space-x-2">
+                                    <span class="text-gray-400 text-xs">1</span>
+                                    <span id="days-predict-value" class="text-lg font-bold text-blue-400 mx-2">1</span>
+                                    <span class="text-gray-400 text-xs">30 hari</span>
+                                </div>
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500 text-center">Geser untuk memilih jumlah hari prediksi antara 1 hingga 30.</p>
+                        </div>
+                    </div>
+                    <!-- Submit Button -->
+                    <button id="submit-button" type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white py-4 rounded-lg 
+                                   hover:from-blue-700 hover:to-blue-600 
+                                   active:from-blue-800 active:to-blue-700
+                                   transition-all duration-300 
+                                   flex items-center justify-center space-x-3
+                                   shadow-lg hover:shadow-xl
+                                   transform hover:-translate-y-0.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <span class="text-lg font-medium">Generate Prediction</span>
+                    </button>
+                    <div id="loading-indicator" style="display:none;" class="text-center mt-4">
+                        <svg class="animate-spin h-6 w-6 text-blue-500 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <p class="text-blue-200">Memproses, mohon tunggu... Ini mungkin memakan waktu hingga 1 menit.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional CSS for animations (same as previous pages) -->
+<style>
+    /* Particles animation */
+    .particles-container {
+        pointer-events: none;
+    }
+    
+    .particle {
+        position: absolute;
+        background-color: rgba(59, 130, 246, 0.2);
+        border-radius: 50%;
+        animation: float 15s infinite linear;
+    }
+    
+    .particle:nth-child(1) {
+        width: 20px;
+        height: 20px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+    
+    .particle:nth-child(2) {
+        width: 15px;
+        height: 15px;
+        top: 60%;
+        left: 25%;
+        animation-delay: 2s;
+    }
+    
+    .particle:nth-child(3) {
+        width: 25px;
+        height: 25px;
+        top: 30%;
+        left: 75%;
+        animation-delay: 4s;
+    }
+    
+    .particle:nth-child(4) {
+        width: 10px;
+        height: 10px;
+        top: 80%;
+        left: 50%;
+        animation-delay: 6s;
+    }
+    
+    .particle:nth-child(5) {
+        width: 18px;
+        height: 18px;
+        top: 45%;
+        left: 90%;
+        animation-delay: 8s;
+    }
+    
+    .particle:nth-child(6) {
+        width: 12px;
+        height: 12px;
+        top: 70%;
+        left: 15%;
+        animation-delay: 10s;
+    }
+    
+    .particle:nth-child(7) {
+        width: 22px;
+        height: 22px;
+        top: 10%;
+        left: 60%;
+        animation-delay: 12s;
+    }
+    
+    .particle:nth-child(8) {
+        width: 8px;
+        height: 8px;
+        top: 85%;
+        left: 30%;
+        animation-delay: 14s;
+    }
+    
+    .particle:nth-child(9) {
+        width: 16px;
+        height: 16px;
+        top: 25%;
+        left: 40%;
+        animation-delay: 16s;
+    }
+    
+    .particle:nth-child(10) {
+        width: 14px;
+        height: 14px;
+        top: 55%;
+        left: 80%;
+        animation-delay: 18s;
+    }
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0) translateX(0) rotate(0deg);
+            opacity: 1;
+        }
+        50% {
+            transform: translateY(-100px) translateX(50px) rotate(180deg);
+            opacity: 0.5;
+        }
+        100% {
+            transform: translateY(0) translateX(100px) rotate(360deg);
+            opacity: 1;
+        }
+    }
+    
+    /* Gradient animation */
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    
+    .animate-gradient {
+        background-size: 200% 200%;
+        animation: gradient 15s ease infinite;
+    }
+    
+    /* Fade in animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+    
+    .animate-fade-in-up {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    .delay-100 {
+        animation-delay: 0.1s;
+    }
+</style>
+
+<!-- JavaScript for Enhanced Form Interactions -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Epoch slider value display
+    const epochSlider = document.getElementById('epoch-slider');
+    const epochValue = document.getElementById('epoch-value');
+    
+    if (epochSlider && epochValue) {
+        epochSlider.addEventListener('input', function() {
+            epochValue.textContent = this.value;
+        });
+    }
+    
+    // Parallax effect for header background
+    const parallaxBg = document.querySelector('.parallax-bg');
+    
+    if (parallaxBg) {
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.pageYOffset;
+            parallaxBg.style.transform = `translateY(${scrollPosition * 0.3}px)`;
+        });
+    }
+    
+    // Enhanced date picker interaction
+    const dateInputs = document.querySelectorAll('input[type="date"]');
+    dateInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('svg').classList.add('text-blue-400');
+        });
+        input.addEventListener('blur', function() {
+            this.parentElement.querySelector('svg').classList.remove('text-blue-400');
+        });
+    });
+    
+    // Form submission handling
+    document.getElementById('prediction-form').addEventListener('submit', function() {
+        document.getElementById('submit-button').disabled = true;
+        document.getElementById('submit-button').innerText = 'Memproses...';
+        document.getElementById('loading-indicator').style.display = 'block';
+    });
+});
+</script>
+
+{% endblock %}

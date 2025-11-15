@@ -1,0 +1,561 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="relative min-h-screen bg-cover bg-center bg-fixed" style="background-image: url('{{ url_for('static', filename='bg.jpg') }}')">
+    <!-- Animated floating particles background -->
+    <div class="particles-container fixed inset-0 w-full h-full overflow-hidden z-0">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Full page overlay with gradient animation -->
+    <div class="fixed inset-0 w-full h-full bg-gradient-to-br from-black/30 via-purple-900/15 to-black/30 animate-gradient"></div>
+    
+    <!-- Main content container -->
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <!-- Floating Card with Glass Morphism and Hover Effect -->
+        <div class="max-w-5xl mx-auto bg-gray-800/90 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-700/50 transition-all duration-500 hover:shadow-3xl hover:-translate-y-1 transform-gpu">
+            <!-- Header with Parallax Background Image -->
+            <div class="bg-cover bg-center p-8 text-center relative h-64 overflow-hidden group" style="background-image: url('{{ url_for('static', filename='dl.jpeg') }}');">
+                <div class="absolute inset-0 bg-purple-800/80 transition-all duration-1000 group-hover:bg-purple-900/80"></div>
+                <div class="parallax-bg absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" style="background-image: url('{{ url_for('static', filename='dl.jpeg') }}');"></div>
+                <div class="relative z-10 h-full flex flex-col items-center justify-center">
+                    <div class="w-20 h-20 bg-white/20 rounded-full p-3 mb-4 backdrop-blur-sm inline-flex items-center justify-center transition-all duration-500 hover:rotate-12 hover:scale-110 hover:bg-white/30">
+                        <img src="{{ url_for('static', filename='brain.png') }}" alt="Brain Icon" class="w-full h-full object-contain">
+                    </div>
+                    <h1 class="text-3xl font-bold text-white drop-shadow-lg animate-fade-in-up">Long Short-Term Memory (LSTM)</h1>
+                    <p class="text-purple-200 mt-2 animate-fade-in-up delay-100">Arsitektur neural network khusus untuk data sekuensial</p>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="p-8">
+                <!-- Overview -->
+                <div class="mb-10">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <h2 class="text-xl font-bold text-white mb-4">Tentang LSTM</h2>
+                            <p class="text-gray-300 leading-relaxed" style="text-align: justify;">
+                                LSTM adalah jenis arsitektur jaringan saraf berulang (Recurrent Neural Network atau RNN) yang dirancang khusus untuk mengatasi masalah vanishing gradient dan exploding gradient yang sering terjadi pada RNN standar. LSTM mampu mempelajari ketergantungan jangka panjang dalam data sekuensial, seperti teks, deret waktu (time series), atau audio.
+                            </p>
+                            <div class="mt-6 grid grid-cols-2 gap-4">
+                                <div class="bg-gray-700/70 p-4 rounded-xl hover:bg-gray-700 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-md">
+                                    <div class="text-purple-400 font-bold text-2xl animate-count-up" data-target="1997">0</div>
+                                    <div class="text-gray-300 text-sm">Tahun Ditemukan</div>
+                                </div>
+                                <div class="bg-gray-700/70 p-4 rounded-xl hover:bg-gray-700 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-md">
+                                    <div class="text-purple-400 font-bold text-2xl">90%+</div>
+                                    <div class="text-gray-300 text-sm">Akurasi Prediksi</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-gray-700/50 rounded-xl p-6 h-full flex flex-col space-y-4 relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-gradient-to-br from-purple-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                
+                                <!-- Model Architecture Section -->
+                                <div class="space-y-4">
+                                    <h3 class="font-semibold text-white">Model Architecture</h3>
+                                    <div class="space-y-2">
+                                        <!-- Layer cards -->
+                                        <div class="bg-gray-800/80 p-3 rounded-lg border border-purple-500/20 hover:border-purple-500/40 transition-colors">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-purple-400 font-medium">LSTM Layer 1</span>
+                                                <span class="text-gray-400 text-sm">256 units</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-800/80 p-3 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-colors">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-blue-400 font-medium">Dropout</span>
+                                                <span class="text-gray-400 text-sm">0.2</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-800/80 p-3 rounded-lg border border-green-500/20 hover:border-green-500/40 transition-colors">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-green-400 font-medium">LSTM Layer 2</span>
+                                                <span class="text-gray-400 text-sm">128 units</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-800/80 p-3 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-colors">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-blue-400 font-medium">Dropout</span>
+                                                <span class="text-gray-400 text-sm">0.2</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-800/80 p-3 rounded-lg border border-yellow-500/20 hover:border-yellow-500/40 transition-colors">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-yellow-400 font-medium">Dense Output</span>
+                                                <span class="text-gray-400 text-sm">1 unit</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Training Parameters -->
+                                <div class="mt-4 pt-4 border-t border-gray-600/30">
+                                    <h4 class="text-white font-medium mb-2">Training Configuration</h4>
+                                    <div class="grid grid-cols-2 gap-2 text-sm">
+                                        <div class="bg-gray-800/60 p-2 rounded">
+                                            <span class="text-gray-400">Optimizer:</span>
+                                            <span class="text-purple-400 ml-2">Adam</span>
+                                        </div>
+                                        <div class="bg-gray-800/60 p-2 rounded">
+                                            <span class="text-gray-400">Learning Rate:</span>
+                                            <span class="text-purple-400 ml-2">0.001</span>
+                                        </div>
+                                        <div class="bg-gray-800/60 p-2 rounded">
+                                            <span class="text-gray-400">Loss:</span>
+                                            <span class="text-purple-400 ml-2">MSE</span>
+                                        </div>
+                                        <div class="bg-gray-800/60 p-2 rounded">
+                                            <span class="text-gray-400">Epochs:</span>
+                                            <span class="text-purple-400 ml-2">50</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Features -->
+                <div class="mb-10">
+                    <div class="flex space-x-4 border-b border-gray-700 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+                        <button class="tab-button active px-4 py-2 font-medium relative group min-w-max" data-tab="features">
+                            <span class="text-purple-400">Fitur Utama</span>
+                            <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-500 transition-all duration-300"></div>
+                        </button>
+                        <button class="tab-button px-4 py-2 font-medium relative group min-w-max" data-tab="architecture">
+                            <span class="text-gray-400 group-hover:text-purple-400">Arsitektur</span>
+                            <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-transparent group-hover:bg-purple-500/30 transition-all duration-300"></div>
+                        </button>
+                        <button class="tab-button px-4 py-2 font-medium relative group min-w-max" data-tab="applications">
+                            <span class="text-gray-400 group-hover:text-purple-400">Aplikasi</span>
+                            <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-transparent group-hover:bg-purple-500/30 transition-all duration-300"></div>
+                        </button>
+                    </div>
+
+                    <!-- Features Tab -->
+                    <div id="features-tab" class="tab-content active animate-fade-in">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Feature 1 -->
+                            <div class="bg-gradient-to-br from-gray-700 to-gray-800 p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-700 hover:-translate-y-2 transform-gpu group">
+                                <div class="w-12 h-12 bg-purple-900/50 rounded-lg flex items-center justify-center mb-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:bg-purple-800/70">
+                                    <svg class="w-6 h-6 text-purple-400 transition-all duration-300 group-hover:scale-125" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white mb-2">Memori Jangka Panjang</h3>
+                                <p class="text-gray-300 text-sm">
+                                    Mampu mengingat informasi untuk periode yang lama, mengatasi masalah vanishing gradient pada RNN tradisional.
+                                </p>
+                            </div>
+
+                            <!-- Feature 2 -->
+                            <div class="bg-gradient-to-br from-gray-700 to-gray-800 p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-700 hover:-translate-y-2 transform-gpu group">
+                                <div class="w-12 h-12 bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:bg-blue-800/70">
+                                    <svg class="w-6 h-6 text-blue-400 transition-all duration-300 group-hover:scale-125" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white mb-2">Prediksi Akurat</h3>
+                                <p class="text-gray-300 text-sm">
+                                    Sangat baik dalam prediksi time series dan data sekuensial lainnya dengan akurasi tinggi.
+                                </p>
+                            </div>
+
+                            <!-- Feature 3 -->
+                            <div class="bg-gradient-to-br from-gray-700 to-gray-800 p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-700 hover:-translate-y-2 transform-gpu group">
+                                <div class="w-12 h-12 bg-green-900/50 rounded-lg flex items-center justify-center mb-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:bg-green-800/70">
+                                    <svg class="w-6 h-6 text-green-400 transition-all duration-300 group-hover:scale-125" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-white mb-2">Pemrosesan Paralel</h3>
+                                <p class="text-gray-300 text-sm">
+                                    Dapat diimplementasikan secara paralel untuk meningkatkan kecepatan pelatihan model.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Architecture Tab -->
+                    <div id="architecture-tab" class="tab-content hidden animate-fade-in">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-white mb-4">Struktur Sel LSTM</h3>
+                                <p class="text-gray-300 mb-4">
+                                    Setiap sel LSTM memiliki tiga gerbang (gate) yang mengontrol aliran informasi:
+                                </p>
+                                <ul class="space-y-3 text-gray-300">
+                                    <li class="flex items-start">
+                                        <span class="text-purple-400 mr-2">•</span>
+                                        <span><strong>Forget Gate:</strong> Memutuskan informasi apa yang akan dibuang dari state</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-blue-400 mr-2">•</span>
+                                        <span><strong>Input Gate:</strong> Memutuskan nilai informasi baru apa yang akan disimpan dalam state</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-400 mr-2">•</span>
+                                        <span><strong>Output Gate:</strong> Memutuskan apa yang akan dioutputkan berdasarkan input dan memori sel</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-gray-700/50 rounded-xl p-6 h-full flex items-center justify-center relative overflow-hidden group">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-purple-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <img src="{{ url_for('static', filename='lstm_architecture.png') }}" alt="LSTM Architecture" 
+                                         class="w-full h-auto rounded-lg object-cover shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:shadow-lg">
+                                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                        <p class="text-white text-sm text-center">Diagram Arsitektur LSTM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Applications Tab -->
+                    <div id="applications-tab" class="tab-content hidden animate-fade-in">
+                        <h3 class="text-lg font-semibold text-white mb-4">Aplikasi LSTM</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-700/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-purple-900/50 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-white mb-1">Prediksi Harga Saham</h4>
+                                        <p class="text-gray-300 text-sm">Memprediksi pergerakan harga saham berdasarkan data historis</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-700/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-blue-900/50 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-white mb-1">Pemrosesan Bahasa Alami</h4>
+                                        <p class="text-gray-300 text-sm">Terjemahan mesin, generasi teks, dan analisis sentimen</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-700/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-900/50 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-white mb-1">Pengenalan Suara</h4>
+                                        <p class="text-gray-300 text-sm">Transkripsi ucapan ke teks dengan akurasi tinggi</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-700/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-yellow-900/50 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-white mb-1">Prediksi Cuaca</h4>
+                                        <p class="text-gray-300 text-sm">Peramalan kondisi cuaca berdasarkan data time series</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional CSS for animations (same as bbri.html) -->
+<style>
+    /* Particles animation */
+    .particles-container {
+        pointer-events: none;
+    }
+    
+    .particle {
+        position: absolute;
+        background-color: rgba(124, 58, 237, 0.2);
+        border-radius: 50%;
+        animation: float 15s infinite linear;
+    }
+    
+    .particle:nth-child(1) {
+        width: 20px;
+        height: 20px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+    
+    .particle:nth-child(2) {
+        width: 15px;
+        height: 15px;
+        top: 60%;
+        left: 25%;
+        animation-delay: 2s;
+    }
+    
+    .particle:nth-child(3) {
+        width: 25px;
+        height: 25px;
+        top: 30%;
+        left: 75%;
+        animation-delay: 4s;
+    }
+    
+    .particle:nth-child(4) {
+        width: 10px;
+        height: 10px;
+        top: 80%;
+        left: 50%;
+        animation-delay: 6s;
+    }
+    
+    .particle:nth-child(5) {
+        width: 18px;
+        height: 18px;
+        top: 45%;
+        left: 90%;
+        animation-delay: 8s;
+    }
+    
+    .particle:nth-child(6) {
+        width: 12px;
+        height: 12px;
+        top: 70%;
+        left: 15%;
+        animation-delay: 10s;
+    }
+    
+    .particle:nth-child(7) {
+        width: 22px;
+        height: 22px;
+        top: 10%;
+        left: 60%;
+        animation-delay: 12s;
+    }
+    
+    .particle:nth-child(8) {
+        width: 8px;
+        height: 8px;
+        top: 85%;
+        left: 30%;
+        animation-delay: 14s;
+    }
+    
+    .particle:nth-child(9) {
+        width: 16px;
+        height: 16px;
+        top: 25%;
+        left: 40%;
+        animation-delay: 16s;
+    }
+    
+    .particle:nth-child(10) {
+        width: 14px;
+        height: 14px;
+        top: 55%;
+        left: 80%;
+        animation-delay: 18s;
+    }
+    
+    @keyframes float {
+        0% {
+            transform: translateY(0) translateX(0) rotate(0deg);
+            opacity: 1;
+        }
+        50% {
+            transform: translateY(-100px) translateX(50px) rotate(180deg);
+            opacity: 0.5;
+        }
+        100% {
+            transform: translateY(0) translateX(100px) rotate(360deg);
+            opacity: 1;
+        }
+    }
+    
+    /* Gradient animation */
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    
+    .animate-gradient {
+        background-size: 200% 200%;
+        animation: gradient 15s ease infinite;
+    }
+    
+    /* Fade in animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+    
+    .animate-fade-in-up {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    .delay-100 {
+        animation-delay: 0.1s;
+    }
+    
+    /* Icon animation */
+    .icon-animate {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    /* Count up animation */
+    @keyframes countUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-count-up {
+        animation: countUp 1s ease-out forwards;
+    }
+    
+    /* Parallax effect */
+    .parallax-bg {
+        will-change: transform;
+    }
+    
+    /* Scrollbar hide */
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
+<!-- JavaScript for Tab Functionality and Animations -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    // Tab switching functionality
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active classes from all buttons and contents
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.querySelector('span').classList.remove('text-purple-400');
+                btn.querySelector('span').classList.add('text-gray-400');
+                btn.querySelector('div').classList.remove('bg-purple-500');
+                btn.querySelector('div').classList.add('bg-transparent');
+            });
+            tabContents.forEach(content => content.classList.remove('active'));
+            tabContents.forEach(content => content.classList.add('hidden'));
+            
+            // Add active class to clicked button
+            button.classList.add('active');
+            const span = button.querySelector('span');
+            span.classList.remove('text-gray-400');
+            span.classList.add('text-purple-400');
+            button.querySelector('div').classList.remove('bg-transparent');
+            button.querySelector('div').classList.add('bg-purple-500');
+            
+            // Show corresponding content with animation
+            const tabId = button.getAttribute('data-tab') + '-tab';
+            const tabContent = document.getElementById(tabId);
+            tabContent.classList.remove('hidden');
+            tabContent.classList.add('active');
+            
+            // Trigger reflow to restart animation
+            void tabContent.offsetWidth;
+            tabContent.classList.add('animate-fade-in');
+        });
+    });
+    
+    // Count-up animation
+    const countUpElements = document.querySelectorAll('.animate-count-up');
+    
+    const animateCountUp = (element) => {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 2000; // Animation duration in ms
+        const start = 0;
+        const increment = target / (duration / 16); // Roughly 60fps
+        
+        let current = start;
+        const updateCount = () => {
+            current += increment;
+            if (current < target) {
+                element.textContent = Math.floor(current);
+                requestAnimationFrame(updateCount);
+            } else {
+                element.textContent = target;
+            }
+        };
+        
+        updateCount();
+    };
+    
+    // Intersection Observer for count-up animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCountUp(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    countUpElements.forEach(element => {
+        observer.observe(element);
+    });
+    
+    // Parallax effect for header background
+    const parallaxBg = document.querySelector('.parallax-bg');
+    
+    if (parallaxBg) {
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.pageYOffset;
+            parallaxBg.style.transform = `translateY(${scrollPosition * 0.3}px)`;
+        });
+    }
+});
+</script>
+
+{% endblock %}
